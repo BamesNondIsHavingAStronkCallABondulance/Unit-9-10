@@ -6,23 +6,19 @@ public class PlayerScript : MonoBehaviour
     public SpriteRenderer sr;
     public Rigidbody2D rb;
     public Animator animator;
-    public AimScript aimScript;
+    //public AimScript aimScript;
 
     PlayerStateMachine sm;
 
-    //define the actions
-    //public InputAction crouchAction;
-    public InputAction jumpAction;
     public InputAction interactAction;
     public InputAction resetAction;
 
     public InputActionReference moveAction;
+    public InputActionReference jumpAction;
 
-    public float walkSpeed = 6f;
+    public float walkSpeed = 15f;
     public float currentMoveSpeed;
     public bool grounded;
-
-
 
     private void Start()
     {
@@ -33,11 +29,7 @@ public class PlayerScript : MonoBehaviour
 
         sm.Init(sm.runState); //this will be the first state to run 
 
-        //initialise the actions
-        //moveAction = InputSystem.actions.FindAction("Move");
-        //crouchAction = InputSystem.actions.FindAction("Crouch");
         interactAction = InputSystem.actions.FindAction("Interact");
-        jumpAction = InputSystem.actions.FindAction("Jump");
         resetAction = InputSystem.actions.FindAction("Next");
 
         currentMoveSpeed = walkSpeed;

@@ -11,9 +11,6 @@ public class PlayerStateMachine
     public IdleState idleState;
     public JumpState jumpState;
     public RunState runState;
-    //public HurtState hurtState;
-    //public DeathState deathState;
-
 
     //constructor
     public PlayerStateMachine(PlayerScript player)
@@ -22,8 +19,6 @@ public class PlayerStateMachine
         idleState = new IdleState(player, this);
         jumpState = new JumpState(player, this);
         runState = new RunState(player, this);
-        //hurtState = new HurtState(player, this);
-        //deathState = new DeathState(player, this);
 
     }
 
