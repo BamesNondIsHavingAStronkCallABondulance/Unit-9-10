@@ -20,6 +20,7 @@ public class PlayerScript : MonoBehaviour
 
     public float walkSpeed = 6f;
     public float currentMoveSpeed;
+    public bool grounded;
 
 
 
@@ -44,8 +45,8 @@ public class PlayerScript : MonoBehaviour
 
     private void Update()
     {
-        //do not put any of your own methods here - they go in the individual state files
         sm.Update();
+        rb.linearVelocityY -= Time.deltaTime;
 
         //UIscript.ui.DrawText("Current state= " + sm.currentState + "  Last state= " + sm.lastState);
 
@@ -60,6 +61,11 @@ public class PlayerScript : MonoBehaviour
     //add your additional collision handling here
     void OnCollisionEnter2D(Collision2D collision)
     {
+        if(collision.gameObject.tag == "Ground")
+        {
+            grounded = true;
+        }
+
         sm.currentState.OnCollisionEnter2D(collision);
     }
     void OnTriggerEnter2D(Collider2D collision)

@@ -13,15 +13,18 @@ public class IdleState : State
         player.animator.Play("Idle");
 
         //HandleAnim();
+        HandleStates();
+    }
 
+    void HandleStates()
+    {
         if (player.moveAction.action.IsPressed())
         {
             sm.ChangeState(sm.runState);
         }
-    }
-
-    void HandleAnim()
-    {
-        
+        else if (player.jumpAction.IsPressed())
+        {
+            sm.ChangeState(sm.jumpState);
+        }
     }
 }

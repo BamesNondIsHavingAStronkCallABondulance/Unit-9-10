@@ -13,13 +13,16 @@ public class RunState : State
         moveVector = player.moveAction.action.ReadValue<Vector2>();
         player.rb.linearVelocityX = moveVector.x * player.currentMoveSpeed;
 
-        if (moveVector.x > 0)
+        if(player.grounded)
         {
-            player.animator.Play("RunRight-NoAim");
-        }
-        else if (moveVector.x < 0)
-        {
-            player.animator.Play("RunLeft-NoAim");
+            if (moveVector.x > 0)
+            {
+                player.animator.Play("RunRight-NoAim");
+            }
+            else if (moveVector.x < 0)
+            {
+                player.animator.Play("RunLeft-NoAim");
+            }
         }
 
         HandleStates();

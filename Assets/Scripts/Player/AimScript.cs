@@ -13,6 +13,8 @@ public class AimScript : MonoBehaviour
     public Vector2 startPoint;
 
     bool validPosition = false;
+    bool aiming = false;
+    int numberOfTouch;
 
     public float aimAngle = 0f;
 
@@ -39,8 +41,9 @@ public class AimScript : MonoBehaviour
             {
                 if(!validPosition)
                 {
-                    aimJoystick.transform.position = touch.screenPosition;
-                    aimJoystick.gameObject.SetActive(true);
+                    //aimJoystick.transform.position = touch.screenPosition;
+                    //aimJoystick.gameObject.SetActive(true);
+                    numberOfTouch = touch.touchId;
 
                     startPoint = touch.screenPosition;
 
@@ -48,17 +51,25 @@ public class AimScript : MonoBehaviour
                     break;
                 }
             }
+
+            if(touch.touchId == numberOfTouch)
+            {
+                aiming = true;
+            }
         }
+
+        Debug.Log("Touch ID" + numberOfTouch);
 
         if (validPosition)
         {
-            CalcAngle();
-
-            if(aimAngle == 0)
+            if (!aiming)
             {
-                validPosition = false;
-                aimJoystick.SetActive(false);
+                //validPosition = false;
+                //aimJoystick.gameObject.SetActive(false);
+                
             }
+
+            CalcAngle();
         }
 
         /* DISABLE JOYSTICK
@@ -71,7 +82,7 @@ public class AimScript : MonoBehaviour
     void CalcAngle()
     {
         aimPoint = aimAction.action.ReadValue<Vector2>();
-        aimAngle = Vector2.Angle(startPoint, aimPoint);
+        aimAngle = Vector2.SignedAngle(startPoint, aimPoint);
 
         Debug.Log("Aim Angle; " + aimAngle);
     }
