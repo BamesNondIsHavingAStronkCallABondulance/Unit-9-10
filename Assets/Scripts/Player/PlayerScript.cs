@@ -12,11 +12,12 @@ public class PlayerScript : MonoBehaviour
 
     public InputAction interactAction;
     public InputAction resetAction;
+    public InputAction jumpAction;
 
     public InputActionReference moveAction;
-    public InputActionReference jumpAction;
+    //public InputActionReference jumpAction;
 
-    public float walkSpeed = 15f;
+    public float walkSpeed = 3f;
     public float currentMoveSpeed;
     public bool grounded;
 
@@ -31,6 +32,7 @@ public class PlayerScript : MonoBehaviour
 
         interactAction = InputSystem.actions.FindAction("Interact");
         resetAction = InputSystem.actions.FindAction("Next");
+        jumpAction = InputSystem.actions.FindAction("Jump");
 
         currentMoveSpeed = walkSpeed;
     }
@@ -67,5 +69,10 @@ public class PlayerScript : MonoBehaviour
     void OnTriggerExit2D(Collider2D collision)
     {
         sm.currentState.OnTriggerExit2D(collision);
+    }
+
+    public void JumpButton()
+    {
+        sm.ChangeState(sm.jumpState);
     }
 }

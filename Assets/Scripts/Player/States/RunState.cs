@@ -11,7 +11,7 @@ public class RunState : State
     public override void Update()
     {
         moveVector = player.moveAction.action.ReadValue<Vector2>();
-        player.rb.linearVelocityX = moveVector.x * player.currentMoveSpeed * 2;
+        player.rb.linearVelocityX = moveVector.x * player.currentMoveSpeed;
 
         if(player.grounded)
         {
