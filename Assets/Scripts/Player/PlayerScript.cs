@@ -6,7 +6,7 @@ public class PlayerScript : MonoBehaviour
     public SpriteRenderer sr;
     public Rigidbody2D rb;
     public Animator animator;
-    //public AimScript aimScript;
+    public AimScript aimScript;
 
     PlayerStateMachine sm;
 
@@ -15,7 +15,9 @@ public class PlayerScript : MonoBehaviour
     public InputAction jumpAction;
 
     public InputActionReference moveAction;
-    //public InputActionReference jumpAction;
+
+    public GameObject missile;
+    float shootTimer = 2f;
 
     public float walkSpeed = 3f;
     public float currentMoveSpeed;
@@ -42,6 +44,19 @@ public class PlayerScript : MonoBehaviour
         sm.Update();
         rb.linearVelocityY -= Time.deltaTime;
 
+        if(shootTimer <= 0)
+        {
+            if (aimScript.aiming)
+            {
+                InstantiateMissile();
+
+                shootTimer = 0.5f;
+            }
+        }
+        else
+        {
+            shootTimer -= Time.deltaTime;
+        }
         //UIscript.ui.DrawText("Current state= " + sm.currentState + "  Last state= " + sm.lastState);
 
     }
@@ -74,5 +89,16 @@ public class PlayerScript : MonoBehaviour
     public void JumpButton()
     {
         sm.ChangeState(sm.jumpState);
+    }
+
+    void InstantiateMissile()
+    {
+        GameObject clone;
+        clone = Instantiate(missile, transform.position, transform.rotation);
+        Rigidbody2D cloneRB = clone.GetComponent<Rigidbody2D>();
+        cloneRB.linearVelocity = new Vector2(aimScript.missileXVel, aimScript.missileYVel);
+        //cloneRB.rotation = 
+
+        cloneRB.transform.position = new Vector3(transform.position.x + 1, transform.position.y + 1.5f);
     }
 }
