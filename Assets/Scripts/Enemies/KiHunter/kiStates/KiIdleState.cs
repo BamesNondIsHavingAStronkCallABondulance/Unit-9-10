@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEngine.UI.Image;
 
 public class KiIdleState : KiHunterState
 {
@@ -6,6 +7,10 @@ public class KiIdleState : KiHunterState
     {
 
     }
+
+    public Vector3 origin, direction;
+    float maxDist;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -17,5 +22,10 @@ public class KiIdleState : KiHunterState
     public override void Update()
     {
         
+    }
+
+    void DetectPlayer()
+    {
+        //Physics2D.Raycast(kiHunter.transform.position, kiHunter.playerInfoSO.)
     }
 }

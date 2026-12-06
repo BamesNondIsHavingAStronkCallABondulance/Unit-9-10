@@ -7,6 +7,7 @@ public class PlayerScript : MonoBehaviour
     public Rigidbody2D rb;
     public Animator animator;
     public AimScript aimScript;
+    public ScriptableObject playerInfoSO;
 
     PlayerStateMachine sm;
 
