@@ -7,7 +7,7 @@ public class PlayerScript : MonoBehaviour
     public Rigidbody2D rb;
     public Animator animator;
     public AimScript aimScript;
-    public ScriptableObject playerInfoSO;
+    public PlayerInfo playerInfo;
 
     PlayerStateMachine sm;
 
@@ -26,6 +26,8 @@ public class PlayerScript : MonoBehaviour
 
     private void Start()
     {
+        playerInfo.playerPosition = transform;
+
         sm = new PlayerStateMachine(this); //"this" means - pass a reference of this script (player script) to the statemachine
         sr = GetComponent<SpriteRenderer>();
         rb = GetComponent<Rigidbody2D>();
@@ -43,6 +45,7 @@ public class PlayerScript : MonoBehaviour
     private void Update()
     {
         sm.Update();
+
         rb.linearVelocityY -= Time.deltaTime;
 
         if(shootTimer <= 0)

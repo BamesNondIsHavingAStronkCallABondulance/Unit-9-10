@@ -6,7 +6,7 @@ public class KiHunterStateMachine : MonoBehaviour
 
     //declare all states here
     public KiIdleState kiIdleState;
-    //public JumpState jumpState;
+    public KiAttackState kiAttackState;
     //public RunState runState;
 
     //constructor

@@ -367,7 +367,7 @@ MonoBehaviour:
   rb: {fileID: 2557049002623782784}
   animator: {fileID: 9002715750475545678}
   aimScript: {fileID: 0}
-  playerInfoSO: {fileID: 11400000, guid: d649008fe6235164cab354d15e074120, type: 2}
+  playerInfo: {fileID: 11400000, guid: d649008fe6235164cab354d15e074120, type: 2}
   interactAction:
     m_Name: Interact
     m_Type: 0

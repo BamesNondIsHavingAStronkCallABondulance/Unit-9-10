@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using static UnityEngine.UI.Image;
 
@@ -7,9 +8,6 @@ public class KiIdleState : KiHunterState
     {
 
     }
-
-    public Vector3 origin, direction;
-    float maxDist;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -21,11 +19,16 @@ public class KiIdleState : KiHunterState
     // Update is called once per frame
     public override void Update()
     {
-        
+        DetectPlayer();
     }
 
     void DetectPlayer()
     {
-        //Physics2D.Raycast(kiHunter.transform.position, kiHunter.playerInfoSO.)
+        float dist = Vector2.Distance(kiHunter.playerReferenceSO.playerPosition.transform.position, kiHunter.transform.position);
+
+        if(dist < 4)
+        {
+            sm.ChangeState(sm.kiAttackState);
+        }
     }
 }

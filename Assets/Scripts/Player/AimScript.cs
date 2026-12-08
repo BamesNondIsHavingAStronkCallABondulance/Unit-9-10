@@ -50,9 +50,6 @@ public class AimScript : MonoBehaviour
             MissileCalculations();
         }
 
-        //Debug.Log("Aim Angle; " + aimAngle);
-        Debug.Log("Aim Output; " + aimOutput);
-
     }
 
     void CalcAngle()

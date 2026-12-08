@@ -7,7 +7,7 @@ public class KiHunterScript : MonoBehaviour
     public Rigidbody2D rb;
     public Animator animator;
 
-    public ScriptableObject playerInfoSO;
+    public PlayerInfo playerReferenceSO;
 
     float shootTimer = 0;
     KiHunterStateMachine sm;
