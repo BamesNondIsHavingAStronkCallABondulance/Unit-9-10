@@ -1,0 +1,8 @@
+C:/Unity projects/Unit-9-10/.utmp/Debug/6d11u504/arm64-v8a/CMakeFiles/edit_cache.dir
+C:/Unity projects/Unit-9-10/.utmp/Debug/6d11u504/arm64-v8a/CMakeFiles/rebuild_cache.dir
+C:/Unity projects/Unit-9-10/.utmp/Debug/6d11u504/arm64-v8a/GameActivity/CMakeFiles/game.dir
+C:/Unity projects/Unit-9-10/.utmp/Debug/6d11u504/arm64-v8a/GameActivity/CMakeFiles/edit_cache.dir
+C:/Unity projects/Unit-9-10/.utmp/Debug/6d11u504/arm64-v8a/GameActivity/CMakeFiles/rebuild_cache.dir
+C:/Unity projects/Unit-9-10/.utmp/Debug/6d11u504/arm64-v8a/FramePacing/CMakeFiles/swappywrapper.dir
+C:/Unity projects/Unit-9-10/.utmp/Debug/6d11u504/arm64-v8a/FramePacing/CMakeFiles/edit_cache.dir
+C:/Unity projects/Unit-9-10/.utmp/Debug/6d11u504/arm64-v8a/FramePacing/CMakeFiles/rebuild_cache.dir

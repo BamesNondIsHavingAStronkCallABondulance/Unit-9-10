@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: -2629658343501555755}
   - component: {fileID: -4227189457386490166}
   - component: {fileID: 1938632097371552949}
-  - component: {fileID: 8967850612591675724}
   m_Layer: 0
   m_Name: KiHunter
   m_TagString: Enemy
@@ -113,6 +112,7 @@ MonoBehaviour:
   rb: {fileID: -2629658343501555755}
   animator: {fileID: -4227189457386490166}
   playerReferenceSO: {fileID: 11400000, guid: d649008fe6235164cab354d15e074120, type: 2}
+  acid: {fileID: 3577270678722846863, guid: b192bfd3a20f6ce42a4958176b19dde8, type: 3}
   walkSpeed: 3
   currentMoveSpeed: 0
   grounded: 0
@@ -211,22 +211,3 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2, y: 2.5}
   m_EdgeRadius: 0
---- !u!114 &8967850612591675724
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7088893270615737357}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bb988d9655e09e344aca8be21bb98eeb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KiHunterScript
-  sr: {fileID: 3399111425165016336}
-  rb: {fileID: -2629658343501555755}
-  animator: {fileID: -4227189457386490166}
-  playerReferenceSO: {fileID: 11400000, guid: d649008fe6235164cab354d15e074120, type: 2}
-  walkSpeed: 3
-  currentMoveSpeed: 0
-  grounded: 0

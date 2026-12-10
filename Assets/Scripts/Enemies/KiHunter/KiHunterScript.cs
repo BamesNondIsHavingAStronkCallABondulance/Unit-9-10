@@ -1,3 +1,4 @@
+using System.Reflection;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,12 +9,9 @@ public class KiHunterScript : MonoBehaviour
     public Animator animator;
 
     public PlayerInfo playerReferenceSO;
-
-    float attackTimer = 0;
     KiHunterStateMachine sm;
 
-    //public GameObject missile;
-    //float missileXVel, missileYVel;
+    public GameObject acid;
 
     public float walkSpeed = 3f;
     public float currentMoveSpeed;
@@ -36,14 +34,6 @@ public class KiHunterScript : MonoBehaviour
         sm.Update();
         rb.linearVelocityY -= Time.deltaTime;
 
-        if (attackTimer <= 0)
-        {
-
-        }
-        else
-        {
-
-        }
         //UIscript.ui.DrawText("Current state= " + sm.currentState + "  Last state= " + sm.lastState);
 
     }
@@ -71,5 +61,19 @@ public class KiHunterScript : MonoBehaviour
     void OnTriggerExit2D(Collider2D collision)
     {
         sm.currentState.OnTriggerExit2D(collision);
+    }
+
+    public void InstantiateAcid()
+    {
+        GameObject clone;
+        clone = Instantiate(acid, transform.position, transform.rotation);
+        Rigidbody2D cloneRB = clone.GetComponent<Rigidbody2D>();
+
+        float distX = playerReferenceSO.playerPosition.transform.position.x - transform.position.x;
+        float distY = playerReferenceSO.playerPosition.transform.position.y - transform.position.y;
+        cloneRB.linearVelocity = new Vector2(distX, distY);
+
+        cloneRB.transform.position = new Vector2(transform.position.x + 1, transform.position.y + 1f);
+        Debug.Log(cloneRB.linearVelocity);
     }
 }

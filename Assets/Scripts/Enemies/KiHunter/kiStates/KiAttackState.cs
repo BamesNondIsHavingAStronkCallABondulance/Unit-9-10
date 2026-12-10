@@ -7,17 +7,27 @@ public class KiAttackState : KiHunterState
 
     }
 
+    float attackTimer = 0;
+
     public override void Update()
     {
-        Debug.Log("attacking");
+        Vector2 direction = (kiHunter.playerReferenceSO.playerPosition.transform.position - kiHunter.transform.position).normalized;
 
-        Vector2 direction = (kiHunter.transform.position - kiHunter.playerReferenceSO.playerPosition.transform.position).normalized;
-        kiHunter.rb.linearVelocity = direction * Time.deltaTime * 2;
-
-        Debug.Log(direction);
         if (!AttackPlayer())
         {
-           
+            kiHunter.rb.linearVelocity = direction * 3;
+        }
+        else
+        {
+            if (attackTimer <= 0)
+            {
+                kiHunter.InstantiateAcid();
+                attackTimer = 1.5f;
+            }
+            else
+            {
+                attackTimer -= Time.deltaTime;
+            }
         }
         CheckForIdle();
     }
@@ -47,5 +57,4 @@ public class KiAttackState : KiHunterState
             sm.ChangeState(sm.kiIdleState);
         }
     }
-
 }
