@@ -26,7 +26,6 @@ public class PlayerScript : MonoBehaviour
 
     private void Start()
     {
-        playerInfo.playerPosition = transform;
 
         sm = new PlayerStateMachine(this); //"this" means - pass a reference of this script (player script) to the statemachine
         sr = GetComponent<SpriteRenderer>();
@@ -44,6 +43,7 @@ public class PlayerScript : MonoBehaviour
 
     private void Update()
     {
+        playerInfo.playerPosition = transform;
         sm.Update();
 
         rb.linearVelocityY -= Time.deltaTime;

@@ -11,8 +11,10 @@ public class KiAttackState : KiHunterState
     {
         Debug.Log("attacking");
 
-        Vector2 direction = (kiHunter.playerReferenceSO.playerPosition.transform.position);
+        Vector2 direction = (kiHunter.transform.position - kiHunter.playerReferenceSO.playerPosition.transform.position).normalized;
         kiHunter.rb.linearVelocity = direction * Time.deltaTime * 2;
+
+        Debug.Log(direction);
         if (!AttackPlayer())
         {
            
