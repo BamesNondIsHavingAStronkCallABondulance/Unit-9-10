@@ -1,16 +1,16 @@
 fileFormatVersion: 2
-guid: a42f860f3ec17494eb89dee7b415d6f0
+guid: ceed4eda01223264a813132f8ab9946b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7724047139781554427
-    second: KiHunter-Flying_0
+      213: -7073255248573784355
+    second: KiHunter-Flying (1)_0
   - first:
-      213: 7716359051447159479
-    second: KiHunter-Flying_1
+      213: -7449802323266216120
+    second: KiHunter-Flying (1)_1
   - first:
-      213: 3469650382777117356
-    second: KiHunter-Flying_2
+      213: -8922697078213992064
+    second: KiHunter-Flying (1)_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -132,67 +132,67 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: KiHunter-Flying_0
+      name: KiHunter-Flying (1)_0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 1
-        width: 52
-        height: 52
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 4
+        y: 2
+        width: 50
+        height: 50
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bf03d0b23f3513b60800000000000000
-      internalID: 7724047139781554427
+      spriteID: dde971fb3dfb6dd90800000000000000
+      internalID: -7073255248573784355
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KiHunter-Flying_1
+      name: KiHunter-Flying (1)_1
       rect:
         serializedVersion: 2
-        x: 62
-        y: 1
-        width: 53
-        height: 43
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 63
+        y: 2
+        width: 51
+        height: 41
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7bac0ec9ca3061b60800000000000000
-      internalID: 7716359051447159479
+      spriteID: 84f56daf14cfc9890800000000000000
+      internalID: -7449802323266216120
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KiHunter-Flying_2
+      name: KiHunter-Flying (1)_2
       rect:
         serializedVersion: 2
-        x: 121
-        y: 1
-        width: 56
-        height: 43
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 122
+        y: 2
+        width: 54
+        height: 41
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: caa6a30e3aca62030800000000000000
-      internalID: 3469650382777117356
+      spriteID: 081a3a628463c2480800000000000000
+      internalID: -8922697078213992064
       vertices: []
       indices: 
       edges: []
@@ -201,7 +201,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 53ab4187a8feafc40bf7daf7da6450c9
     internalID: 0
     vertices: []
     indices: 
@@ -209,11 +209,13 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      KiHunter-Flying_0: 7724047139781554427
-      KiHunter-Flying_1: 7716359051447159479
-      KiHunter-Flying_2: 3469650382777117356
+      KiHunter-Flying (1)_0: -7073255248573784355
+      KiHunter-Flying (1)_1: -7449802323266216120
+      KiHunter-Flying (1)_2: -8922697078213992064
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

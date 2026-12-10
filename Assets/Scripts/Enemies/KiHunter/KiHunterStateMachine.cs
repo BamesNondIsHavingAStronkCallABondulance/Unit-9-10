@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class KiHunterStateMachine : MonoBehaviour
+public class KiHunterStateMachine 
 {
     public KiHunterState currentState, lastState;
 
@@ -14,6 +14,7 @@ public class KiHunterStateMachine : MonoBehaviour
     {
         //initialise all states here
         kiIdleState = new KiIdleState(kiHunter, this);
+        kiAttackState = new KiAttackState(kiHunter, this);
         //jumpState = new JumpState(kiHunter, this);
         //runState = new RunState(kiHunter, this);
 

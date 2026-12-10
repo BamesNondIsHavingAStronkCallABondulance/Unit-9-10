@@ -10,6 +10,40 @@ public class KiAttackState : KiHunterState
     public override void Update()
     {
         Debug.Log("attacking");
+
+        Vector2 direction = (kiHunter.playerReferenceSO.playerPosition.transform.position);
+        kiHunter.rb.linearVelocity = direction * Time.deltaTime * 2;
+        if (!AttackPlayer())
+        {
+           
+        }
+        CheckForIdle();
+    }
+
+    bool AttackPlayer()
+    {
+        float dist = Vector2.Distance(kiHunter.playerReferenceSO.playerPosition.transform.position, kiHunter.transform.position);
+
+        if (dist < 5)
+        {
+            kiHunter.animator.Play("Ki-Attack");
+            return true;
+        }
+        else
+        {
+            kiHunter.animator.Play("Ki-Idle");
+            return false;
+        }
+    }
+
+    void CheckForIdle()
+    {
+        float dist = Vector2.Distance(kiHunter.playerReferenceSO.playerPosition.transform.position, kiHunter.transform.position);
+
+        if(dist > 15)
+        {
+            sm.ChangeState(sm.kiIdleState);
+        }
     }
 
 }

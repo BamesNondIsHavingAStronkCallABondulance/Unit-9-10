@@ -78,20 +78,24 @@ public class AudioManager : MonoBehaviour
         {
             if(frontend)
             {
-                //StopMusicClip("DummyScene");
-                //PlayMusicClip("Surface");
-                //frontend = false;
-                //dummyScene = true;
+                StopMusicClip("Crateria");
+                StopMusicClip("JungleBrinstar");
+                StopMusicClip("SporeSpawn");
+                PlayMusicClip("Surface");
+                frontend = false;
+                dummyScene = true;
             }
         }
         if (SceneManager.GetActiveScene() == SceneManager.GetSceneByBuildIndex(1))
         {
             if (dummyScene)
             {
-                //StopMusicClip("Surface");
-                //PlayMusicClip("Crateria");
-                //dummyScene = false;
-                //frontend = true;
+                StopMusicClip("Surface");
+                StopMusicClip("JungleBrinstar");
+                StopMusicClip("SporeSpawn");
+                PlayMusicClip("Crateria");
+                dummyScene = false;
+                frontend = true;
             }
         }
     }

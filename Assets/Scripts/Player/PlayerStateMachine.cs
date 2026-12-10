@@ -1,7 +1,3 @@
-using NUnit.Framework.Interfaces;
-using Unity.IO.LowLevel.Unsafe;
-using UnityEngine;
-using UnityEngine.Rendering;
 
 public class PlayerStateMachine
 {

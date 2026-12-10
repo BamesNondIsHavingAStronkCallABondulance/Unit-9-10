@@ -9,11 +9,11 @@ public class KiHunterScript : MonoBehaviour
 
     public PlayerInfo playerReferenceSO;
 
-    float shootTimer = 0;
+    float attackTimer = 0;
     KiHunterStateMachine sm;
 
     //public GameObject missile;
-    //float missileXVel, missileYVel, shootTimer = 2f;
+    //float missileXVel, missileYVel;
 
     public float walkSpeed = 3f;
     public float currentMoveSpeed;
@@ -36,7 +36,7 @@ public class KiHunterScript : MonoBehaviour
         sm.Update();
         rb.linearVelocityY -= Time.deltaTime;
 
-        if (shootTimer <= 0)
+        if (attackTimer <= 0)
         {
 
         }
