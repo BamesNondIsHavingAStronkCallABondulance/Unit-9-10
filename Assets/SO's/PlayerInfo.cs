@@ -4,4 +4,5 @@ using UnityEngine;
 public class PlayerInfo : ScriptableObject
 {
     public Transform playerPosition;
+    public GameObject respawnPoint;
 }

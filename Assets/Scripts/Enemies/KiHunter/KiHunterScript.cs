@@ -13,6 +13,7 @@ public class KiHunterScript : MonoBehaviour
 
     public GameObject acid;
 
+    public float health = 5f;
     public float walkSpeed = 3f;
     public float currentMoveSpeed;
     public bool grounded;
@@ -31,6 +32,9 @@ public class KiHunterScript : MonoBehaviour
 
     private void Update()
     {
+        Debug.Log(health);
+        CheckForDeath();
+
         sm.Update();
         rb.linearVelocityY -= Time.deltaTime;
 
@@ -71,9 +75,16 @@ public class KiHunterScript : MonoBehaviour
 
         float distX = playerReferenceSO.playerPosition.transform.position.x - transform.position.x;
         float distY = playerReferenceSO.playerPosition.transform.position.y - transform.position.y;
-        cloneRB.linearVelocity = new Vector2(distX, distY);
+        cloneRB.linearVelocity = new Vector2(distX * 3, distY * 3);
 
-        cloneRB.transform.position = new Vector2(transform.position.x + 1, transform.position.y + 1f);
-        Debug.Log(cloneRB.linearVelocity);
+        cloneRB.transform.position = new Vector2(transform.position.x, transform.position.y + 1f);
+    }
+
+    void CheckForDeath()
+    {
+        if(health <= 0)
+        {
+            Destroy(gameObject);
+        }
     }
 }

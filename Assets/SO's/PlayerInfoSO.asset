@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 317be526d3155f34fa67aef84f4ce649, type: 3}
   m_Name: PlayerInfoSO
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInfo
+  playerPosition: {fileID: 0}
+  respawnPoint: {fileID: 0}

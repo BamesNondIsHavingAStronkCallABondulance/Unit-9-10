@@ -1,5 +1,7 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerScript : MonoBehaviour
 {
@@ -8,7 +10,9 @@ public class PlayerScript : MonoBehaviour
     public Animator animator;
     public AimScript aimScript;
     public PlayerInfo playerInfo;
+    public TMP_Text healthText;
 
+    public Vector2 playerRespawnPoint = new Vector2(-2, -2);
     PlayerStateMachine sm;
 
     public InputAction interactAction;
@@ -19,6 +23,7 @@ public class PlayerScript : MonoBehaviour
 
     public GameObject missile;
     float shootTimer = 2f;
+    public float health = 100;
 
     public float walkSpeed = 3f;
     public float currentMoveSpeed;
@@ -26,6 +31,7 @@ public class PlayerScript : MonoBehaviour
 
     private void Start()
     {
+
 
         sm = new PlayerStateMachine(this); //"this" means - pass a reference of this script (player script) to the statemachine
         sr = GetComponent<SpriteRenderer>();
@@ -43,6 +49,8 @@ public class PlayerScript : MonoBehaviour
 
     private void Update()
     {
+        healthText.text = ("Health: " + health);//.ToString();
+
         playerInfo.playerPosition = transform;
         sm.Update();
 
@@ -61,6 +69,8 @@ public class PlayerScript : MonoBehaviour
         {
             shootTimer -= Time.deltaTime;
         }
+
+        CheckForDeath();
         //UIscript.ui.DrawText("Current state= " + sm.currentState + "  Last state= " + sm.lastState);
 
     }
@@ -104,5 +114,13 @@ public class PlayerScript : MonoBehaviour
         //cloneRB.rotation = 
 
         cloneRB.transform.position = new Vector3(transform.position.x + 1, transform.position.y + 1.5f);
+    }
+
+    void CheckForDeath()
+    {
+        if(health <= 0)
+        {
+            SceneManager.LoadScene("MainMenu");
+        }
     }
 }
